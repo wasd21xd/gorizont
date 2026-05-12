@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Горизонт — Центр недвижимости Санкт-Петербург</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f4f0;
+    --gray-100: #e8e6e0;
+    --gray-300: #b0ada5;
+    --gray-500: #6b6860;
+    --gray-700: #302e2b;
+    --accent: #1a1a1a;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'Manrope', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--black);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── CURSOR ── */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--black);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.3s, height 0.3s, background 0.3s;
+    mix-blend-mode: multiply;
+  }
+  .cursor.big { width: 40px; height: 40px; background: rgba(10,10,10,0.15); }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 24px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background 0.4s, padding 0.4s, box-shadow 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(245,244,240,0.96);
+    padding: 16px 60px;
+    box-shadow: 0 1px 0 var(--gray-100);
+    backdrop-filter: blur(8px);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none; color: var(--black);
+  }
+  .nav-logo-svg { width: 44px; height: 44px; }
+  .nav-logo-text { font-family: var(--serif); font-size: 20px; font-weight: 700; letter-spacing: 0.04em; }
+  .nav-logo-sub { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray-500); display: block; margin-top: -4px; }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--gray-500); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--black); }
+  .nav-cta {
+    background: var(--black); color: var(--white);
+    padding: 10px 24px; font-size: 13px; letter-spacing: 0.06em;
+    text-transform: uppercase; text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .nav-cta:hover { background: var(--gray-700); transform: translateY(-1px); }
+  .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .nav-hamburger span { width: 24px; height: 1.5px; background: var(--black); transition: transform 0.3s; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: flex-end;
+    padding: 0 60px 80px;
+    position: relative;
+    overflow: hidden;
+    background: var(--black);
+  }
+  .hero-bg-text {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--serif);
+    font-size: clamp(120px, 18vw, 280px);
+    font-weight: 900;
+    color: rgba(255,255,255,0.04);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: -0.02em;
+    animation: floatBg 8s ease-in-out infinite alternate;
+  }
+  @keyframes floatBg { from { transform: translate(-50%, -50%) translateX(-20px); } to { transform: translate(-50%, -50%) translateX(20px); } }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+    align-items: end;
+  }
+  .hero-left {}
+  .hero-eyebrow {
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gray-300); margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--gray-500); }
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(48px, 5.5vw, 88px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    margin-bottom: 32px;
+  }
+  .hero-title em { font-style: italic; color: var(--gray-300); }
+  .hero-desc {
+    font-size: 15px; color: var(--gray-300);
+    max-width: 400px; line-height: 1.8;
+    margin-bottom: 48px;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--white); color: var(--black);
+    padding: 16px 40px; font-size: 13px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    text-decoration: none; font-weight: 600;
+    transition: background 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gray-100); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1px solid rgba(255,255,255,0.3); color: var(--white);
+    padding: 16px 40px; font-size: 13px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--white); transform: translateY(-2px); }
+
+  .hero-right { display: flex; flex-direction: column; align-items: flex-end; gap: 32px; }
+  .hero-stats { display: flex; gap: 48px; }
+  .hero-stat { text-align: center; }
+  .hero-stat-num {
+    font-family: var(--serif);
+    font-size: 48px; font-weight: 700;
+    color: var(--white); line-height: 1;
+    display: block;
+  }
+  .hero-stat-label { font-size: 11px; color: var(--gray-500); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 4px; }
+  .hero-scroll {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: var(--gray-500); font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+  }
+  .hero-scroll-line { width: 1px; height: 48px; background: var(--gray-700); animation: scrollLine 2s ease-in-out infinite; }
+  @keyframes scrollLine { 0%,100%{height:48px;opacity:1} 50%{height:24px;opacity:0.5} }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    background: var(--black); color: var(--white);
+    padding: 20px 0;
+    overflow: hidden;
+    border-top: 1px solid var(--gray-700);
+    border-bottom: 1px solid var(--gray-700);
+  }
+  .marquee-track {
+    display: flex; gap: 0;
+    animation: marquee 20s linear infinite;
+    width: max-content;
+  }
+  .marquee-item {
+    white-space: nowrap;
+    font-size: 13px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gray-300);
+    padding: 0 40px;
+    display: flex; align-items: center; gap: 40px;
+  }
+  .marquee-item::after { content: '◆'; font-size: 8px; color: var(--gray-700); }
+  @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* ── SECTION BASICS ── */
+  section { padding: 120px 60px; }
+  .section-label {
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gray-500); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::before { content: ''; width: 24px; height: 1px; background: var(--gray-300); }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(36px, 4vw, 64px);
+    font-weight: 700; line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── ABOUT ── */
+  #about { background: var(--white); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-top: 72px;
+    align-items: start;
+  }
+  .about-photo-wrap { position: relative; }
+  .about-photo {
+    width: 100%; aspect-ratio: 3/4;
+    object-fit: cover;
+    filter: grayscale(100%) contrast(1.1);
+    display: block;
+  }
+  .about-photo-caption {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: var(--black); color: var(--white);
+    padding: 20px 24px;
+  }
+  .about-photo-caption h3 { font-family: var(--serif); font-size: 18px; margin-bottom: 4px; }
+  .about-photo-caption p { font-size: 12px; color: var(--gray-300); letter-spacing: 0.08em; text-transform: uppercase; }
+  .about-tag {
+    position: absolute; top: 24px; right: -24px;
+    background: var(--white); border: 1px solid var(--gray-100);
+    padding: 12px 20px;
+    font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--gray-500);
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+  }
+  .about-text { padding-top: 24px; }
+  .about-text .section-title { margin-bottom: 32px; }
+  .about-lead {
+    font-size: 19px; font-weight: 300; line-height: 1.7;
+    color: var(--gray-700); margin-bottom: 32px;
+    border-left: 2px solid var(--black); padding-left: 24px;
+  }
+  .about-body { font-size: 15px; color: var(--gray-500); line-height: 1.85; }
+  .about-values {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1px; background: var(--gray-100);
+    margin-top: 48px; border: 1px solid var(--gray-100);
+  }
+  .about-value {
+    background: var(--white); padding: 24px;
+  }
+  .about-value-num {
+    font-family: var(--serif); font-size: 36px; font-weight: 700;
+    line-height: 1; margin-bottom: 4px;
+  }
+  .about-value-label { font-size: 12px; color: var(--gray-500); letter-spacing: 0.05em; }
+
+  /* ── SERVICES ── */
+  #services { background: var(--black); color: var(--white); }
+  #services .section-label { color: var(--gray-500); }
+  #services .section-label::before { background: var(--gray-700); }
+  #services .section-title { color: var(--white); }
+  .services-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 72px; flex-wrap: wrap; gap: 24px;
+  }
+  .services-desc { max-width: 400px; font-size: 15px; color: var(--gray-300); line-height: 1.8; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px; background: var(--gray-700);
+  }
+  .service-card {
+    background: var(--black); padding: 48px 36px;
+    position: relative; overflow: hidden;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .service-card::before {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0; height: 0;
+    background: var(--gray-700);
+    transition: height 0.4s ease;
+  }
+  .service-card:hover::before { height: 100%; }
+  .service-card:hover { background: var(--gray-700); }
+  .service-num {
+    font-family: var(--serif); font-size: 64px; font-weight: 700;
+    color: rgba(255,255,255,0.06); line-height: 1;
+    position: relative; z-index: 1;
+    margin-bottom: 24px;
+    transition: color 0.3s;
+  }
+  .service-card:hover .service-num { color: rgba(255,255,255,0.12); }
+  .service-icon {
+    font-size: 28px; margin-bottom: 20px;
+    position: relative; z-index: 1;
+  }
+  .service-title {
+    font-family: var(--serif); font-size: 20px; font-weight: 700;
+    color: var(--white); margin-bottom: 12px;
+    position: relative; z-index: 1;
+  }
+  .service-text {
+    font-size: 14px; color: var(--gray-300); line-height: 1.75;
+    position: relative; z-index: 1;
+  }
+  .service-arrow {
+    position: absolute; bottom: 36px; right: 36px;
+    font-size: 24px; color: var(--gray-700);
+    transition: color 0.3s, transform 0.3s;
+    z-index: 1;
+  }
+  .service-card:hover .service-arrow { color: var(--gray-300); transform: translate(4px,-4px); }
+
+  /* ── HOW ── */
+  #how { background: var(--white); }
+  .how-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-top: 72px; align-items: start; }
+  .how-steps {}
+  .how-step {
+    display: flex; gap: 24px;
+    padding: 32px 0; border-bottom: 1px solid var(--gray-100);
+    position: relative;
+  }
+  .how-step:first-child { padding-top: 0; }
+  .how-step-num {
+    font-family: var(--serif); font-size: 48px; font-weight: 700;
+    color: var(--gray-100); line-height: 1;
+    min-width: 60px; flex-shrink: 0;
+    transition: color 0.3s;
+  }
+  .how-step:hover .how-step-num { color: var(--black); }
+  .how-step-content {}
+  .how-step-title {
+    font-family: var(--serif); font-size: 20px; font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .how-step-text { font-size: 14px; color: var(--gray-500); line-height: 1.75; }
+
+  .how-aside {
+    padding: 48px;
+    background: var(--black); color: var(--white);
+    position: sticky; top: 120px;
+  }
+  .how-aside-title { font-family: var(--serif); font-size: 28px; font-weight: 700; color: var(--white); margin-bottom: 16px; }
+  .how-aside-text { font-size: 14px; color: var(--gray-300); line-height: 1.8; margin-bottom: 32px; }
+  .how-aside-list { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 40px; }
+  .how-aside-list li { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--gray-300); }
+  .how-aside-list li::before { content: ''; width: 4px; height: 4px; background: var(--gray-500); border-radius: 50%; flex-shrink: 0; }
+
+  /* ── WHY ── */
+  #why { background: var(--gray-100); }
+  .why-intro { max-width: 640px; margin-bottom: 72px; }
+  .why-intro .section-title { margin-bottom: 24px; }
+  .why-intro p { font-size: 15px; color: var(--gray-500); }
+  .why-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--gray-300); border: 1px solid var(--gray-300); }
+  .why-item {
+    background: var(--gray-100); padding: 36px 28px;
+    transition: background 0.3s;
+  }
+  .why-item:hover { background: var(--white); }
+  .why-item-icon { font-size: 32px; margin-bottom: 20px; }
+  .why-item-title { font-family: var(--serif); font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+  .why-item-text { font-size: 13px; color: var(--gray-500); line-height: 1.75; }
+
+  /* ── FOUNDERS ── */
+  #founders { background: var(--white); }
+  .founders-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--gray-100); margin-top: 72px; }
+  .founder-card {
+    background: var(--white);
+    display: grid; grid-template-columns: 1fr 1fr;
+  }
+  .founder-photo {
+    width: 100%; height: 100%; min-height: 480px;
+    object-fit: cover; object-position: top center;
+    filter: grayscale(100%) contrast(1.05);
+    display: block;
+  }
+  .founder-info { padding: 48px 36px; display: flex; flex-direction: column; justify-content: space-between; }
+  .founder-tag { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray-500); margin-bottom: 32px; display: flex; align-items: center; gap: 8px; }
+  .founder-tag::before { content: ''; width: 16px; height: 1px; background: var(--gray-300); }
+  .founder-name { font-family: var(--serif); font-size: 28px; font-weight: 700; line-height: 1.1; margin-bottom: 8px; }
+  .founder-role { font-size: 12px; color: var(--gray-500); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 24px; }
+  .founder-quote { font-size: 15px; color: var(--gray-500); line-height: 1.8; font-style: italic; }
+  .founders-story {
+    grid-column: 1 / -1;
+    background: var(--black); color: var(--white);
+    padding: 64px;
+    display: flex; gap: 80px; align-items: center;
+  }
+  .founders-story-num {
+    font-family: var(--serif); font-size: 120px; font-weight: 700;
+    color: rgba(255,255,255,0.06); line-height: 1; flex-shrink: 0;
+  }
+  .founders-story-content {}
+  .founders-story-title { font-family: var(--serif); font-size: 28px; font-weight: 700; color: var(--white); margin-bottom: 16px; }
+  .founders-story-text { font-size: 15px; color: var(--gray-300); line-height: 1.85; }
+
+  /* ── FAQ ── */
+  #faq { background: var(--white); }
+  .faq-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 80px; margin-top: 72px; }
+  .faq-aside {}
+  .faq-aside p { font-size: 15px; color: var(--gray-500); line-height: 1.8; margin-top: 24px; }
+  .faq-list { display: flex; flex-direction: column; }
+  .faq-item { border-bottom: 1px solid var(--gray-100); }
+  .faq-q {
+    width: 100%; background: none; border: none; text-align: left;
+    padding: 28px 0; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--serif); font-size: 18px; font-weight: 700;
+    color: var(--black); gap: 16px;
+    transition: color 0.2s;
+  }
+  .faq-q:hover { color: var(--gray-500); }
+  .faq-icon { flex-shrink: 0; font-size: 24px; transition: transform 0.3s; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+  .faq-a {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s;
+    font-size: 15px; color: var(--gray-500); line-height: 1.8;
+  }
+  .faq-item.open .faq-a { max-height: 300px; padding-bottom: 28px; }
+
+  /* ── CTA ── */
+  #cta { background: var(--black); color: var(--white); padding: 120px 60px; text-align: center; }
+  .cta-inner { max-width: 640px; margin: 0 auto; }
+  .cta-title { font-family: var(--serif); font-size: clamp(40px,5vw,72px); font-weight: 700; line-height: 1.05; margin-bottom: 24px; }
+  .cta-title em { font-style: italic; color: var(--gray-500); }
+  .cta-text { font-size: 16px; color: var(--gray-300); line-height: 1.8; margin-bottom: 48px; }
+  .cta-form { display: flex; gap: 0; max-width: 480px; margin: 0 auto 32px; }
+  .cta-input {
+    flex: 1; padding: 16px 24px; background: transparent;
+    border: 1px solid rgba(255,255,255,0.2); border-right: none;
+    color: var(--white); font-family: var(--sans); font-size: 14px;
+    outline: none;
+  }
+  .cta-input::placeholder { color: var(--gray-500); }
+  .cta-input:focus { border-color: rgba(255,255,255,0.5); }
+  .cta-btn {
+    padding: 16px 32px; background: var(--white); color: var(--black);
+    border: none; cursor: pointer; font-family: var(--sans);
+    font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600;
+    transition: background 0.2s;
+  }
+  .cta-btn:hover { background: var(--gray-100); }
+  .cta-note { font-size: 12px; color: var(--gray-700); }
+  .cta-contacts { display: flex; justify-content: center; gap: 48px; margin-top: 64px; flex-wrap: wrap; }
+  .cta-contact { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .cta-contact-label { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray-700); }
+  .cta-contact-value { font-size: 16px; color: var(--white); text-decoration: none; }
+  .cta-contact-value:hover { color: var(--gray-300); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black); color: var(--white);
+    padding: 48px 60px;
+    border-top: 1px solid var(--gray-700);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 24px;
+  }
+  .footer-brand { display: flex; align-items: center; gap: 12px; }
+  .footer-name { font-family: var(--serif); font-size: 18px; font-weight: 700; }
+  .footer-sub { font-size: 11px; color: var(--gray-500); letter-spacing: 0.1em; text-transform: uppercase; }
+  .footer-copy { font-size: 13px; color: var(--gray-700); }
+  .footer-links { display: flex; gap: 28px; }
+  .footer-links a { font-size: 13px; color: var(--gray-500); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--white); }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    nav.scrolled { padding: 14px 24px; }
+    .nav-links, .nav-cta { display: none; }
+    .nav-hamburger { display: flex; }
+    section { padding: 80px 24px; }
+    #hero { padding: 0 24px 64px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+    .hero-right { align-items: flex-start; }
+    .hero-stats { gap: 32px; }
+    .about-grid { grid-template-columns: 1fr; gap: 48px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .how-grid { grid-template-columns: 1fr; gap: 48px; }
+    .how-aside { position: static; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .founders-grid { grid-template-columns: 1fr; }
+    .founder-card { grid-template-columns: 1fr; }
+    .founder-photo { min-height: 300px; }
+    .founders-story { flex-direction: column; gap: 24px; padding: 40px 24px; }
+    .founders-story-num { font-size: 64px; }
+    .faq-grid { grid-template-columns: 1fr; gap: 48px; }
+    #cta { padding: 80px 24px; }
+    footer { padding: 32px 24px; flex-direction: column; align-items: flex-start; }
+    .cta-form { flex-direction: column; }
+    .cta-input { border-right: 1px solid rgba(255,255,255,0.2); border-bottom: none; }
+    .about-tag { display: none; }
+  }
+  @media (max-width: 600px) {
+    .why-grid { grid-template-columns: 1fr; }
+    .hero-stats { flex-direction: column; gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">
+    <svg class="nav-logo-svg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="4" y1="50" x2="76" y2="50" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="8" y="36" width="10" height="14" rx="1" stroke="currentColor" stroke-width="2" fill="none"/>
+      <rect x="22" y="30" width="10" height="20" rx="1" stroke="currentColor" stroke-width="2" fill="none"/>
+      <path d="M36 50 L36 18 Q36 14 40 10 Q44 14 44 18 L44 50" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+      <rect x="48" y="28" width="10" height="22" rx="1" stroke="currentColor" stroke-width="2" fill="none"/>
+      <rect x="62" y="36" width="10" height="14" rx="1" stroke="currentColor" stroke-width="2" fill="none"/>
+    </svg>
+    <div>
+      <span class="nav-logo-text">ГОРИЗОНТ</span>
+      <span class="nav-logo-sub">Центр недвижимости</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">О нас</a></li>
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#how">Как работаем</a></li>
+    <li><a href="#founders">Основатели</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#cta" class="nav-cta">Консультация</a>
+  <div class="nav-hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-text">ГОРИЗОНТ</div>
+  <div class="hero-grid">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Санкт-Петербург — с 2017 года</p>
+      <h1 class="hero-title">Ваша квартира<br>начинается здесь.<br><em>С нами — бесплатно.</em></h1>
+      <p class="hero-desc">Профессиональный подбор новостроек, одобрение ипотеки и сопровождение сделки от первого звонка до получения ключей.</p>
+      <div class="hero-btns">
+        <a href="#cta" class="btn-primary">Начать поиск</a>
+        <a href="#how" class="btn-outline">Как это работает</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-num">7+</span>
+          <span class="hero-stat-label">Лет на рынке</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">1500+</span>
+          <span class="hero-stat-label">Семей с ключами</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">0₽</span>
+          <span class="hero-stat-label">Стоимость услуг</span>
+        </div>
+      </div>
+      <div class="hero-scroll">
+        <div class="hero-scroll-line"></div>
+        <span>Листать</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Бесплатный подбор</span>
+    <span class="marquee-item">Ипотека по паспорту</span>
+    <span class="marquee-item">300+ ЖК в базе</span>
+    <span class="marquee-item">Официальные партнёры застройщиков</span>
+    <span class="marquee-item">7 лет на рынке СПб</span>
+    <span class="marquee-item">Сделка под ключ</span>
+    <span class="marquee-item">Бесплатный подбор</span>
+    <span class="marquee-item">Ипотека по паспорту</span>
+    <span class="marquee-item">300+ ЖК в базе</span>
+    <span class="marquee-item">Официальные партнёры застройщиков</span>
+    <span class="marquee-item">7 лет на рынке СПб</span>
+    <span class="marquee-item">Сделка под ключ</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">О компании</div>
+  <div class="about-grid">
+    <div class="about-photo-wrap reveal">
+      <img 
+        src="IMAGE_2026-05-09_00_41_03.jpg" 
+        alt="Основатели центра недвижимости Горизонт"
+        class="about-photo"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='none'; this.parentElement.style.background='#1a1a1a'; this.parentElement.style.aspectRatio='3/4'; this.parentElement.style.display='flex'; this.parentElement.style.alignItems='center'; this.parentElement.style.justifyContent='center'"
+      >
+      <div class="about-photo-caption">
+        <h3>Горизонт — это люди</h3>
+        <p>Команда экспертов рынка недвижимости</p>
+      </div>
+      <div class="about-tag">Центр недвижимости</div>
+    </div>
+    <div class="about-text reveal">
+      <div class="section-label">Добро пожаловать</div>
+      <h2 class="section-title">Мы помогаем<br>находить дом.</h2>
+      <p class="about-lead">Горизонт — это команда экспертов, которые за вас отфильтруют весь рынок, выберут лучшее и проведут за руку по всем этапам покупки.</p>
+      <p class="about-body">Мы официальные партнёры большинства застройщиков Санкт-Петербурга. Уже более семи лет помогаем купить квартиру мечты, одобрить ипотеку и выгодно инвестировать в новостройки. Наши услуги бесплатны для клиентов — нас оплачивают застройщики как своему отделу продаж.</p>
+      <div class="about-values">
+        <div class="about-value">
+          <div class="about-value-num">300+</div>
+          <div class="about-value-label">Жилых комплексов в базе</div>
+        </div>
+        <div class="about-value">
+          <div class="about-value-num">1500+</div>
+          <div class="about-value-label">Семей с ключами</div>
+        </div>
+        <div class="about-value">
+          <div class="about-value-num">54</div>
+          <div class="about-value-label">Вида ипотечных программ</div>
+        </div>
+        <div class="about-value">
+          <div class="about-value-num">0₽</div>
+          <div class="about-value-label">Стоимость услуг для вас</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header">
+    <div>
+      <div class="section-label">Что мы делаем</div>
+      <h2 class="section-title" style="color:var(--white)">Полный<br>сервис.</h2>
+    </div>
+    <p class="services-desc">От первого разговора до получения ключей — берём на себя каждый шаг, чтобы покупка стала удовольствием, а не стрессом.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <div class="service-icon">🏙</div>
+      <div class="service-title">Подбор квартиры</div>
+      <p class="service-text">Отберём из более 300 ЖК варианты под ваш запрос по локации, цене и планировке. Рассчитаем разные способы оплаты, учтём все акции застройщиков.</p>
+      <div class="service-arrow">↗</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">02</div>
+      <div class="service-icon">🔑</div>
+      <div class="service-title">Показы объектов</div>
+      <p class="service-text">Организуем экскурсии в понравившиеся ЖК. Вы оцените темпы строительства, увидите шоурумы и готовые квартиры в сданных домах.</p>
+      <div class="service-arrow">↗</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">03</div>
+      <div class="service-icon">📋</div>
+      <div class="service-title">Ипотека по паспорту</div>
+      <p class="service-text">Одобрим ипотеку по льготным ставкам без подтверждения дохода. Только паспорт и СНИЛС — этого достаточно.</p>
+      <div class="service-arrow">↗</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">04</div>
+      <div class="service-icon">💰</div>
+      <div class="service-title">Индивидуальные скидки</div>
+      <p class="service-text">Согласуем максимально возможные скидки у застройщика. Организуем дистанционную сделку, если вы в другом регионе.</p>
+      <div class="service-arrow">↗</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">05</div>
+      <div class="service-icon">🤝</div>
+      <div class="service-title">Сопровождение сделки</div>
+      <p class="service-text">Ведём вас не только на сделке — организуем профессионального приёмщика при получении ключей. Всё чисто и спокойно.</p>
+      <div class="service-arrow">↗</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">06</div>
+      <div class="service-icon">🎁</div>
+      <div class="service-title">Программа лояльности</div>
+      <p class="service-text">Получайте подарки от нашей компании после сделки. Участвуйте в ежегодном розыгрыше и рекомендуйте нас друзьям.</p>
+      <div class="service-arrow">↗</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="how">
+  <div class="section-label">Процесс работы</div>
+  <h2 class="section-title">Как мы<br>работаем.</h2>
+  <div class="how-grid">
+    <div class="how-steps">
+      <div class="how-step reveal">
+        <div class="how-step-num">01</div>
+        <div class="how-step-content">
+          <h3 class="how-step-title">Знакомство и брифинг</h3>
+          <p class="how-step-text">Проводим бесплатную консультацию: выясняем ваши задачи, бюджет, предпочтения по локации и типу жилья. Назначаем персонального менеджера.</p>
+        </div>
+      </div>
+      <div class="how-step reveal">
+        <div class="how-step-num">02</div>
+        <div class="how-step-content">
+          <h3 class="how-step-title">Подбор вариантов</h3>
+          <p class="how-step-text">Анализируем рынок из 300+ объектов и готовим подборку под ваш запрос. Рассчитываем варианты оплаты, учитываем акции и скидки застройщиков.</p>
+        </div>
+      </div>
+      <div class="how-step reveal">
+        <div class="how-step-num">03</div>
+        <div class="how-step-content">
+          <h3 class="how-step-title">Показы и выбор</h3>
+          <p class="how-step-text">Организуем экскурсии на объекты в удобное время. Помогаем трезво оценить каждый вариант, не упустить важные детали.</p>
+        </div>
+      </div>
+      <div class="how-step reveal">
+        <div class="how-step-num">04</div>
+        <div class="how-step-content">
+          <h3 class="how-step-title">Ипотека и документы</h3>
+          <p class="how-step-text">Подаём заявку в банки, добиваемся лучших условий. Для одобрения нужен только паспорт и СНИЛС — больше ничего.</p>
+        </div>
+      </div>
+      <div class="how-step reveal">
+        <div class="how-step-num">05</div>
+        <div class="how-step-content">
+          <h3 class="how-step-title">Сделка и ключи</h3>
+          <p class="how-step-text">Сопровождаем на сделке, проверяем все документы. Организуем профессиональную приёмку квартиры при получении ключей.</p>
+        </div>
+      </div>
+    </div>
+    <div class="how-aside reveal">
+      <h3 class="how-aside-title">Почему это бесплатно?</h3>
+      <p class="how-aside-text">Мы — официальные партнёры большинства застройщиков. Они платят нам за привлечение покупателей так же, как платят своему отделу продаж. Это позволяет вам получить объективную оценку всего рынка.</p>
+      <ul class="how-aside-list">
+        <li>Вы платите ровно столько же, сколько в офисе застройщика</li>
+        <li>Мы не заинтересованы продать вам конкретный объект</li>
+        <li>Наша цель — найти лучшее именно для вас</li>
+        <li>7 лет репутации и 1500+ довольных клиентов</li>
+      </ul>
+      <a href="#cta" class="btn-primary" style="background:var(--white);color:var(--black);display:inline-block;">Получить консультацию</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="why-intro reveal">
+    <div class="section-label">Преимущества</div>
+    <h2 class="section-title">Почему<br>выбирают нас.</h2>
+    <p>Мы собрали всё, что важно при покупке недвижимости, в одном месте. Никаких лишних шагов — только результат.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-item reveal">
+      <div class="why-item-icon">🛡</div>
+      <h3 class="why-item-title">Безопасность</h3>
+      <p class="why-item-text">Работаем только с проверенными застройщиками. Все объекты — с надлежащей документацией.</p>
+    </div>
+    <div class="why-item reveal">
+      <div class="why-item-icon">⚡</div>
+      <h3 class="why-item-title">Скорость</h3>
+      <p class="why-item-text">Первая подборка в день обращения. Ипотека одобряется за 1–2 дня с минимальным пакетом документов.</p>
+    </div>
+    <div class="why-item reveal">
+      <div class="why-item-icon">🔍</div>
+      <h3 class="why-item-title">Экспертиза</h3>
+      <p class="why-item-text">7 лет на рынке СПб. Знаем репутацию каждого застройщика, особенности районов и реальные темпы строительства.</p>
+    </div>
+    <div class="why-item reveal">
+      <div class="why-item-icon">💡</div>
+      <h3 class="why-item-title">Честность</h3>
+      <p class="why-item-text">Скажем, если объект не стоит своих денег. Ваш результат — наша репутация. Мы работаем на рекомендациях.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDERS -->
+<section id="founders">
+  <div class="section-label">Основатели</div>
+  <h2 class="section-title reveal">Люди за<br>компанией.</h2>
+  <div class="founders-grid">
+    <div class="founder-card reveal">
+      <img 
+        src="IMAGE_2026-05-09_00_41_03.jpg" 
+        alt="Основатели" 
+        class="founder-photo"
+        onerror="this.style.display='none'; this.parentElement.style.background='#1a1a1a'"
+      >
+      <div class="founder-info">
+        <div>
+          <div class="founder-tag">Основатели</div>
+          <h3 class="founder-name">Команда<br>Горизонт</h3>
+          <div class="founder-role">Основатели и управляющие</div>
+        </div>
+        <p class="founder-quote">«Мы создали эту компанию, чтобы помочь большому количеству людей найти место, которое они будут называть домом.»</p>
+      </div>
+    </div>
+    <div class="founders-story reveal">
+      <div class="founders-story-num">7</div>
+      <div class="founders-story-content">
+        <h3 class="founders-story-title">История, которая началась с собственной покупки</h3>
+        <p class="founders-story-text">Несколько лет мы сами шли к своей квартире. Было страшно, волнительно и непонятно. Но когда попали в правильные руки — мечта стала реальностью.<br><br>Теперь мы собрали целую команду, которая за вас отфильтрует весь рынок, выберет лучшие предложения, подберёт комфортные способы оплаты и проведёт за руку по всем этапам покупки. И, конечно, это бесплатно.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-label">Вопросы и ответы</div>
+  <div class="faq-grid">
+    <div class="faq-aside reveal">
+      <h2 class="section-title">FAQ</h2>
+      <p>Отвечаем на самые частые вопросы о нашей работе и процессе покупки недвижимости.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Почему вы работаете бесплатно?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Мы являемся официальными партнёрами большинства застройщиков и банков. Наши услуги оплачивают застройщики, как своему менеджеру из отдела продаж. Это позволяет вам получить объективную оценку всего рынка и выбрать лучшее предложение — без каких-либо скрытых наценок.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Одобряете ли ипотеку без официального дохода?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Да. Для получения одобрения нам необходимы только паспорт и СНИЛС. Услуги по одобрению ипотеки для вас также бесплатны. Мы работаем более чем с 20 банками и подбираем наиболее выгодные условия.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Работаете с маткапиталом и субсидиями?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Да, мы работаем со всеми видами государственной поддержки: материнский капитал, семейная ипотека, IT-ипотека, военная ипотека, субсидированная застройщиком. У нас доступно 54 вида ипотечных программ.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Можно ли купить квартиру дистанционно?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Конечно. Мы организуем полностью дистанционные сделки для клиентов из других регионов. Онлайн-показы, электронное подписание документов, дистанционная регистрация — всё это возможно.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          С какими застройщиками вы работаете?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Мы официальные партнёры большинства крупных застройщиков Санкт-Петербурга — в нашей базе более 300 жилых комплексов. Это означает, что цены у нас не выше, чем в офисе застройщика, а нередко мы можем договориться о дополнительных скидках.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Что включает приёмка квартиры?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">При получении ключей мы организуем профессионального приёмщика, который тщательно проверит качество строительства и отделки, составит перечень замечаний. Это позволяет добиться от застройщика устранения всех недостатков до вашего заселения.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-inner reveal">
+    <h2 class="cta-title">Ваша квартира<br>ждёт. <em>Найдём вместе.</em></h2>
+    <p class="cta-text">Оставьте номер телефона — мы перезвоним в течение 15 минут и начнём подбор вариантов сразу. Бесплатно и без обязательств.</p>
+    <div class="cta-form">
+      <input type="tel" class="cta-input" placeholder="+7 (___) ___-__-__" id="phone">
+      <button class="cta-btn" onclick="submitForm()">Перезвоните мне</button>
+    </div>
+    <p class="cta-note">Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности</p>
+    <div class="cta-contacts">
+      <div class="cta-contact">
+        <span class="cta-contact-label">Телефон</span>
+        <a href="tel:+78124256565" class="cta-contact-value">+7 (812) 425-65-65</a>
+      </div>
+      <div class="cta-contact">
+        <span class="cta-contact-label">WhatsApp</span>
+        <a href="https://wa.me/79956240700" class="cta-contact-value">Написать</a>
+      </div>
+      <div class="cta-contact">
+        <span class="cta-contact-label">Адрес</span>
+        <span class="cta-contact-value" style="color:var(--gray-300)">Санкт-Петербург</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <div>
+      <div class="footer-name">Горизонт</div>
+      <div class="footer-sub">Центр недвижимости</div>
+    </div>
+  </div>
+  <div class="footer-links">
+    <a href="#about">О нас</a>
+    <a href="#services">Услуги</a>
+    <a href="#founders">Команда</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <p class="footer-copy">© 2024 Горизонт. Все права защищены.</p>
+</footer>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, button, .service-card, .how-step').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('big'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('big'));
+  });
+
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        const delay = Array.from(entry.target.parentElement.children).indexOf(entry.target) * 80;
+        setTimeout(() => entry.target.classList.add('visible'), delay);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  reveals.forEach(el => observer.observe(el));
+
+  // FAQ
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // Phone mask
+  const phoneInput = document.getElementById('phone');
+  if (phoneInput) {
+    phoneInput.addEventListener('input', function() {
+      let v = this.value.replace(/\D/g,'');
+      if (v.startsWith('8')) v = '7' + v.slice(1);
+      if (v.startsWith('7')) v = v.slice(1);
+      let out = '+7 ';
+      if (v.length > 0) out += '(' + v.slice(0,3);
+      if (v.length >= 3) out += ') ' + v.slice(3,6);
+      if (v.length >= 6) out += '-' + v.slice(6,8);
+      if (v.length >= 8) out += '-' + v.slice(8,10);
+      this.value = out;
+    });
+  }
+
+  // Submit
+  function submitForm() {
+    const ph = document.getElementById('phone').value;
+    if (ph.length < 16) { alert('Введите корректный номер телефона'); return; }
+    alert('Спасибо! Перезвоним в течение 15 минут.');
+    document.getElementById('phone').value = '';
+  }
+
+  // Hamburger
+  document.getElementById('hamburger').addEventListener('click', () => {
+    alert('Меню: +7 (812) 425-65-65');
+  });
+
+  // Smooth number animation
+  function animateNum(el) {
+    const target = parseFloat(el.dataset.target || el.textContent);
+    const suffix = el.dataset.suffix || '';
+    let start = 0, duration = 1200, startTime = null;
+    function step(ts) {
+      if (!startTime) startTime = ts;
+      const p = Math.min((ts - startTime) / duration, 1);
+      const v = Math.round(p * target);
+      el.textContent = v + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+</script>
+</body>
+</html>
